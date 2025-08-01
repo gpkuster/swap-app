@@ -16,7 +16,6 @@ contract NFTMarketPlaceTest is Test {
         // Para imitar el estado de la red hay que hacer un fork test
         // Fork test: para cuando queremos testear la conexion con un tercero. Es una copia del estado actual de la red real que te la traes a local
         app = new SwapApp(uniswapV2SwapRouterAddress);
-
     }
 
     function testDeployCorrectly() public view {
@@ -31,8 +30,6 @@ contract NFTMarketPlaceTest is Test {
     function testSwapTokensCorrectly() public {
         vm.startPrank(user);
 
-
-
         // !!! OJO: USDT tiene 6 decimales, no 18. Y un mimso token puede tener distinos decimales en cada red
         // Hay que ir a Arbiscan y comprobarlo en "Read as proxy" y buscar la funcion que nos devuelve los decimales
         // https://www.arbiscan.io/token/0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9?a=0x6990e7e90ab50c12111f99b84183d3fe298bb3e4#readProxyContract#F9
@@ -40,7 +37,6 @@ contract NFTMarketPlaceTest is Test {
         uint256 amountIn = 5 * 1e6; // USDT
         // DAI si que tiene 18 decimales
         uint256 amountOutMin = 4 * 1e18; // DAI
-
 
         IERC20(USDT).approve(address(app), amountIn);
 
